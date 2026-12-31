@@ -258,35 +258,44 @@
               <span class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-gold"></span>
                 Pendapatan Fee Sales
+              </span>
+              <span class="text-[10px] font-medium normal-case text-slate-400">Klik gelombang</span>
             </h3>
             <div class="space-y-2.5 text-sm">
               <button
-  id="btn-detail-gel1"
-  type="button"
-  onclick="window.openGelombangModal && window.openGelombangModal(1)"
-  title="Klik untuk melihat detail PS Gelombang 1"
-  class="w-full flex justify-between items-center text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition cursor-pointer group"
->
-  <span class="text-slate-600 group-hover:text-navy transition">
-    Gelombang 1 (<span id="slip-ps1" class="font-semibold text-slate-800">0</span> PS)
-    <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1">Detail</span>
-  </span>
-  <span id="slip-fee1" class="font-semibold text-slate-800 tabular-nums">Rp 0</span>
-</button>
+                id="btn-detail-gel1"
+                type="button"
+                style="cursor: pointer;"
+                onclick="window.openGelombangModal && window.openGelombangModal(1)"
+                title="Klik untuk melihat detail PS Gelombang 1"
+                class="w-full flex justify-between items-center text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
+              >
+                <span class="text-slate-600 group-hover:text-navy transition">
+                  Gelombang 1 (<span id="slip-ps1" class="font-semibold text-slate-800">0</span> PS)
+                  <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1">Detail</span>
+                </span>
+                <span id="slip-fee1" class="font-semibold text-slate-800 tabular-nums">Rp 0</span>
+              </button>
 
-<button
-  id="btn-detail-gel2"
-  type="button"
-  onclick="window.openGelombangModal && window.openGelombangModal(2)"
-  title="Klik untuk melihat detail PS Gelombang 2"
-  class="w-full flex justify-between items-center text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition cursor-pointer group"
->
-  <span class="text-slate-600 group-hover:text-navy transition">
-    Gelombang 2 (<span id="slip-ps2" class="font-semibold text-slate-800">0</span> PS)
-    <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1">Detail</span>
-  </span>
-  <span id="slip-fee2" class="font-semibold text-slate-800 tabular-nums">Rp 0</span>
-</button>
+              <button
+                id="btn-detail-gel2"
+                type="button"
+                style="cursor: pointer;"
+                onclick="window.openGelombangModal && window.openGelombangModal(2)"
+                title="Klik untuk melihat detail PS Gelombang 2"
+                class="w-full flex justify-between items-center text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
+              >
+                <span class="text-slate-600 group-hover:text-navy transition">
+                  Gelombang 2 (<span id="slip-ps2" class="font-semibold text-slate-800">0</span> PS)
+                  <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1">Detail</span>
+                </span>
+                <span id="slip-fee2" class="font-semibold text-slate-800 tabular-nums">Rp 0</span>
+              </button>
+
+              <div class="flex justify-between items-center px-2.5 py-1.5 -mx-2.5 text-sm">
+                <span class="text-slate-600">Extra Insentif</span>
+                <span id="slip-extra-insentif" class="font-semibold text-emerald-700 tabular-nums">Rp 0</span>
+              </div>
 
               <div class="pt-3 mt-2 border-t border-slate-200 flex justify-between items-center font-bold">
                 <span class="text-navy">Total Kotor (<span id="slip-ps-total">0</span> PS)</span>
@@ -445,6 +454,10 @@
         item.detailGel2 ?? item.detail_gel2 ?? item.detailG2 ?? item.gel2Details
       );
 
+      const extraInsentif = Number(
+        item.extraInsentif ?? item.extra_insentif ?? item.insentif ?? 0
+      ) || 0;
+
       return {
         id: String(item.id || item.id_sales || '').trim(),
         nama: String(item.nama || item.nama_lengkap || '').trim(),
@@ -454,7 +467,8 @@
         periode: String(item.periode || item.periode_label || 'November 2026').trim(),
         status: String(item.status || item.status_pembayaran || 'Terbayar / Lunas').trim(),
         ps: Number(item.ps ?? item.total_ps ?? (gel1.ps + gel2.ps)),
-        totalFee: Number(item.totalFee ?? item.total_fee_kotor ?? (gel1.fee + gel2.fee)),
+        extraInsentif,
+        totalFee: Number(item.totalFee ?? item.total_fee_kotor ?? (gel1.fee + gel2.fee + extraInsentif)),
         pph21: Number(item.pph21 ?? item.total_pph21 ?? (gel1.pph + gel2.pph)),
         feeBersih: Number(item.feeBersih ?? item.fee_bersih ?? 0),
         gel1,
@@ -543,6 +557,7 @@
       document.getElementById('slip-fee1').textContent = formatRupiah(emp.gel1.fee);
       document.getElementById('slip-ps2').textContent = emp.gel2.ps;
       document.getElementById('slip-fee2').textContent = formatRupiah(emp.gel2.fee);
+      document.getElementById('slip-extra-insentif').textContent = formatRupiah(emp.extraInsentif);
       document.getElementById('slip-ps-total').textContent = emp.ps;
       document.getElementById('slip-total-fee').textContent = formatRupiah(emp.totalFee);
 
@@ -628,7 +643,7 @@
     function closeGelombangModal() {
       document.getElementById('ps-detail-modal').classList.add('hidden');
     }
-// Pasang ke window agar bisa dipanggil oleh atribut onclick di HTML
+
     window.openGelombangModal = openGelombangModal;
     window.closeGelombangModal = closeGelombangModal;
 
