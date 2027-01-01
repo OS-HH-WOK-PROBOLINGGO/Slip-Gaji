@@ -97,12 +97,20 @@
 
     .gel-row-btn {
       width: 100%;
+      min-width: 0;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 0.75rem;
-      padding: 0.55rem 0.65rem;
+      padding: 0.5rem 0.55rem;
       transition: background-color 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
+    }
+
+    .nominal-col {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: right;
     }
 
     .gel-row-btn:hover,
@@ -344,10 +352,10 @@
 
         <!-- Pendapatan & Potongan -->
         <div class="row g-3 g-sm-4 mb-4">
-          <!-- Pendapatan Fee Sales -->
+         <!-- Pendapatan Fee Sales -->
           <div class="col-12 col-md-6">
-            <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
-              <div>
+            <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between overflow-hidden">
+              <div class="min-w-0">
                 <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
                   <span class="dot-gold"></span>
                   Pendapatan Fee Sales
@@ -359,9 +367,9 @@
                     type="button"
                     onclick="window.openGelombangModal && window.openGelombangModal(1)"
                     title="Klik untuk melihat detail PS Gelombang 1"
-                    class="gel-row-btn d-flex align-items-center justify-content-between gap-2 text-start"
+                    class="gel-row-btn d-flex align-items-center justify-content-between gap-1 text-start"
                   >
-                    <span class="d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap">
+                    <span class="d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0">
                       <span>
                         Gelombang 1 (<span id="slip-ps1" class="fw-semibold text-dark">0</span> PS)
                       </span>
@@ -375,9 +383,9 @@
                     type="button"
                     onclick="window.openGelombangModal && window.openGelombangModal(2)"
                     title="Klik untuk melihat detail PS Gelombang 2"
-                    class="gel-row-btn d-flex align-items-center justify-content-between gap-2 text-start"
+                    class="gel-row-btn d-flex align-items-center justify-content-between gap-1 text-start"
                   >
-                    <span class="d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap">
+                    <span class="d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0">
                       <span>
                         Gelombang 2 (<span id="slip-ps2" class="fw-semibold text-dark">0</span> PS)
                       </span>
