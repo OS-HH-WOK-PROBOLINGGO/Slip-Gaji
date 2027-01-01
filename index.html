@@ -95,6 +95,31 @@
       background-color: #e11d48;
     }
 
+    .hover-row {
+      transition: background-color 0.15s ease;
+    }
+
+    .hover-row:hover {
+      background-color: var(--gold-soft);
+    }
+
+    #btn-detail-gel1:hover span:first-child,
+    #btn-detail-gel2:hover span:first-child {
+      color: var(--navy);
+    }
+
+    #btn-detail-gel1:hover .gel-badge,
+    #btn-detail-gel2:hover .gel-badge {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    #btn-detail-rupiah1:hover,
+    #btn-detail-rupiah2:hover {
+      color: var(--navy) !important;
+      text-decoration: underline !important;
+    }
+
     .gel-row-btn {
       width: 100%;
       min-width: 0;
@@ -355,38 +380,59 @@
                 </h3>
 
                 <div class="d-flex flex-column gap-1 slip-row-text">
-                  <button
-                    id="btn-detail-gel1"
-                    type="button"
-                    onclick="window.openGelombangModal && window.openGelombangModal(1)"
-                    title="Klik untuk melihat detail PS Gelombang 1"
-                    class="gel-row-btn d-flex align-items-center justify-content-between flex-wrap gap-2 text-start"
-                  >
-                    <span class="d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap">
+                  <!-- GELOMBANG 1: Tombol Detail PS terpisah dari Tombol Nilai Rupiah -->
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1.5 rounded-3 hover-row">
+                    <button
+                      id="btn-detail-gel1"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(1, 'ps')"
+                      title="Lihat rincian PS Gelombang 1"
+                      class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap"
+                    >
                       <span>
                         Gelombang 1 (<span id="slip-ps1" class="fw-semibold text-dark">0</span> PS)
                       </span>
-                      <span class="gel-badge">Detail</span>
-                    </span>
-                    <span id="slip-fee1" class="fw-semibold text-dark nominal-col ms-auto">Rp 0</span>
-                  </button>
+                      <span class="gel-badge">Detail PS</span>
+                    </button>
 
-                  <button
-                    id="btn-detail-gel2"
-                    type="button"
-                    onclick="window.openGelombangModal && window.openGelombangModal(2)"
-                    title="Klik untuk melihat detail PS Gelombang 2"
-                    class="gel-row-btn d-flex align-items-center justify-content-between flex-wrap gap-2 text-start"
-                  >
-                    <span class="d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap">
+                    <button
+                      id="btn-detail-rupiah1"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(1, 'rupiah')"
+                      title="Lihat rincian nilai rupiah Gelombang 1"
+                      class="btn btn-link p-0 text-decoration-none fw-semibold text-dark nominal-col"
+                    >
+                      <span id="slip-fee1">Rp 0</span>
+                    </button>
+                  </div>
+
+                  <!-- GELOMBANG 2: Tombol Detail PS terpisah dari Tombol Nilai Rupiah -->
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1.5 rounded-3 hover-row">
+                    <button
+                      id="btn-detail-gel2"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(2, 'ps')"
+                      title="Lihat rincian PS Gelombang 2"
+                      class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap"
+                    >
                       <span>
                         Gelombang 2 (<span id="slip-ps2" class="fw-semibold text-dark">0</span> PS)
                       </span>
-                      <span class="gel-badge">Detail</span>
-                    </span>
-                    <span id="slip-fee2" class="fw-semibold text-dark nominal-col ms-auto">Rp 0</span>
-                  </button>
+                      <span class="gel-badge">Detail PS</span>
+                    </button>
 
+                    <button
+                      id="btn-detail-rupiah2"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(2, 'rupiah')"
+                      title="Lihat rincian nilai rupiah Gelombang 2"
+                      class="btn btn-link p-0 text-decoration-none fw-semibold text-dark nominal-col"
+                    >
+                      <span id="slip-fee2">Rp 0</span>
+                    </button>
+                  </div>
+
+                  <!-- EXTRA INSENTIF -->
                   <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
                     <span class="text-secondary text-nowrap">Extra Insentif</span>
                     <span id="slip-extra-insentif" class="fw-semibold text-success nominal-col">Rp 0</span>
@@ -698,72 +744,115 @@
       document.getElementById('employee-select').value = emp.id;
     }
 
-    function openGelombangModal(gelNumber) {
+    function openDetailGelombang(gelNumber, mode = 'ps') {
       if (!activeEmployee) return;
 
       const isGel1 = gelNumber === 1;
       const items = isGel1 ? activeEmployee.detailGel1 : activeEmployee.detailGel2;
-      const psCount = isGel1 ? activeEmployee.gel1.ps : activeEmployee.gel2.ps;
-      const totalFeeSlip = isGel1 ? activeEmployee.gel1.fee : activeEmployee.gel2.fee;
+      const psCount = Number(isGel1 ? activeEmployee.gel1.ps : activeEmployee.gel2.ps) || 0;
+      const feeSlip = Number(isGel1 ? activeEmployee.gel1.fee : activeEmployee.gel2.fee) || 0;
+      const pphSlip = Number(isGel1 ? activeEmployee.gel1.pph : activeEmployee.gel2.pph) || 0;
+      const feeBersihGel = feeSlip - pphSlip;
 
       document.getElementById('ps-modal-subtitle').textContent =
         `${activeEmployee.nama} (${activeEmployee.id}) • ${activeEmployee.periode}`;
-      document.getElementById('ps-modal-title').textContent =
-        `Detail PS Gelombang ${gelNumber} (${psCount} PS)`;
 
       const contentEl = document.getElementById('ps-modal-content');
       const summaryEl = document.getElementById('ps-modal-summary');
 
-      if (!items || !items.length) {
+      if (mode === 'rupiah') {
+        document.getElementById('ps-modal-title').textContent =
+          `Rincian Nilai Rupiah Gelombang ${gelNumber}`;
+
+        const sumDetailFee = Array.isArray(items)
+          ? items.reduce((acc, row) => acc + (Number(row.feeSales) || 0), 0)
+          : 0;
+        const selisihFee = sumDetailFee - feeSlip;
+
         contentEl.innerHTML = `
-          <div class="p-4 text-center rounded-3 bg-light border">
-            <div class="fw-semibold text-dark small">Belum ada rincian order PS pada Gelombang ${gelNumber}</div>
-            <div class="text-secondary mt-1" style="font-size: 0.75rem;">
-              Total tercatat di slip: <span class="fw-semibold text-navy">${psCount} PS</span> (${formatRupiah(totalFeeSlip)})
+          <div class="rounded-3 border bg-light p-3 p-sm-4">
+            <div class="d-flex justify-content-between py-2 border-bottom small">
+              <span class="text-secondary">Jumlah PS Terhitung</span>
+              <span class="fw-semibold text-dark">${psCount} PS</span>
             </div>
+            <div class="d-flex justify-content-between py-2 border-bottom small">
+              <span class="text-secondary">Fee Kotor Gelombang ${gelNumber}</span>
+              <span class="fw-semibold text-dark nominal-col">${formatRupiah(feeSlip)}</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom small">
+              <span class="text-secondary">Potongan PPh 21 Gelombang ${gelNumber}</span>
+              <span class="fw-semibold text-danger nominal-col">- ${formatRupiah(pphSlip)}</span>
+            </div>
+            <div class="d-flex justify-content-between pt-3 fw-bold small">
+              <span class="text-navy">Fee Bersih Gelombang ${gelNumber} (Fee - PPh 21)</span>
+              <span class="text-navy nominal-col">${formatRupiah(feeBersihGel)}</span>
+            </div>
+            ${
+              items && items.length
+                ? `<div class="mt-3 pt-2 border-top d-flex justify-content-between text-secondary" style="font-size: 0.75rem;">
+                     <span>Total Fee dari ${items.length} Rincian Order</span>
+                     <span class="nominal-col">${formatRupiah(sumDetailFee)} (Selisih: ${formatRupiah(selisihFee)})</span>
+                   </div>`
+                : ''
+            }
           </div>
         `;
-        summaryEl.textContent = `Total Detail: 0 Order • Slip: ${formatRupiah(totalFeeSlip)}`;
+        summaryEl.textContent = `Gelombang ${gelNumber} • Fee Kotor: ${formatRupiah(feeSlip)} • Bersih: ${formatRupiah(feeBersihGel)}`;
       } else {
-        const sumDetailFee = items.reduce((acc, row) => acc + (Number(row.feeSales) || 0), 0);
+        document.getElementById('ps-modal-title').textContent =
+          `Detail PS Gelombang ${gelNumber} (${psCount} PS)`;
 
-        const rowsHtml = items
-          .map(
-            (row, idx) => `
-            <tr>
-              <td class="text-secondary small ps-3">${idx + 1}</td>
-              <td class="font-monospace fw-semibold text-navy small text-nowrap">${escapeHtml(row.idOrder)}</td>
-              <td class="text-dark small">${escapeHtml(row.paketOrder)}</td>
-              <td class="fw-semibold text-dark small nominal-col pe-3">${formatRupiah(row.feeSales)}</td>
-            </tr>
-          `
-          )
-          .join('');
+        if (!items || !items.length) {
+          contentEl.innerHTML = `
+            <div class="p-4 text-center rounded-3 bg-light border">
+              <div class="fw-semibold text-dark small">Belum ada rincian order PS pada Gelombang ${gelNumber}</div>
+              <div class="text-secondary mt-1" style="font-size: 0.75rem;">
+                Total tercatat di slip: <span class="fw-semibold text-navy">${psCount} PS</span> (${formatRupiah(feeSlip)})
+              </div>
+            </div>
+          `;
+          summaryEl.textContent = `Total Detail: 0 Order • Slip: ${formatRupiah(feeSlip)}`;
+        } else {
+          const sumDetailFee = items.reduce((acc, row) => acc + (Number(row.feeSales) || 0), 0);
 
-        contentEl.innerHTML = `
-          <div class="table-responsive rounded-3 border">
-            <table class="table table-sm table-hover align-middle mb-0">
-              <thead class="table-light">
-                <tr class="text-uppercase text-secondary" style="font-size: 0.6875rem; letter-spacing: 0.04em;">
-                  <th class="py-2 ps-3">#</th>
-                  <th class="py-2">ID Order</th>
-                  <th class="py-2">Paket Order</th>
-                  <th class="py-2 pe-3 text-end">Fee Sales</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-              </tbody>
-              <tfoot class="table-light fw-bold small">
-                <tr>
-                  <td colspan="3" class="py-2 ps-3 text-navy">Total Fee Detail (${items.length} Order)</td>
-                  <td class="py-2 pe-3 text-navy nominal-col">${formatRupiah(sumDetailFee)}</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        `;
-        summaryEl.textContent = `Menampilkan ${items.length} Order • Total: ${formatRupiah(sumDetailFee)}`;
+          const rowsHtml = items
+            .map(
+              (row, idx) => `
+              <tr>
+                <td class="text-secondary small ps-3">${idx + 1}</td>
+                <td class="font-monospace fw-semibold text-navy small text-nowrap">${escapeHtml(row.idOrder)}</td>
+                <td class="text-dark small">${escapeHtml(row.paketOrder)}</td>
+                <td class="fw-semibold text-dark small nominal-col pe-3">${formatRupiah(row.feeSales)}</td>
+              </tr>
+            `
+            )
+            .join('');
+
+          contentEl.innerHTML = `
+            <div class="table-responsive rounded-3 border">
+              <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr class="text-uppercase text-secondary" style="font-size: 0.6875rem; letter-spacing: 0.04em;">
+                    <th class="py-2 ps-3">#</th>
+                    <th class="py-2">ID Order</th>
+                    <th class="py-2">Paket Order</th>
+                    <th class="py-2 pe-3 text-end">Fee Sales</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+                <tfoot class="table-light fw-bold small">
+                  <tr>
+                    <td colspan="3" class="py-2 ps-3 text-navy">Total Fee Detail (${items.length} Order)</td>
+                    <td class="py-2 pe-3 text-navy nominal-col">${formatRupiah(sumDetailFee)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          `;
+          summaryEl.textContent = `Menampilkan ${items.length} Order • Total: ${formatRupiah(sumDetailFee)}`;
+        }
       }
 
       const modalEl = document.getElementById('ps-detail-modal');
@@ -773,10 +862,15 @@
       detailModalInstance?.show();
     }
 
+    function openGelombangModal(gelNumber) {
+      openDetailGelombang(gelNumber, 'ps');
+    }
+
     function closeGelombangModal() {
       detailModalInstance?.hide();
     }
 
+    window.openDetailGelombang = openDetailGelombang;
     window.openGelombangModal = openGelombangModal;
     window.closeGelombangModal = closeGelombangModal;
 
