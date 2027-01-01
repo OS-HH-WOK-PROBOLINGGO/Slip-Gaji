@@ -3,797 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slip Gaji Karyawan • WOK Kota Probolinggo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#0c1e3a',
-              dark: '#071326',
-              light: '#163158',
-            },
-            gold: {
-              DEFAULT: '#c59b27',
-              light: '#e8cc73',
-              soft: '#faf6ea',
-            },
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <title>Rekap Pendapatan Fee Sales & Potongan Pajak</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
     body {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(197, 155, 39, 0.14), transparent 38%),
-        radial-gradient(circle at 88% 90%, rgba(12, 30, 58, 0.10), transparent 42%),
-        #f2f4f7;
+      background-color: #f6f8fb;
+      color: #1e293b;
+    }
+
+    .card-custom {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-title-custom {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-amber {
+      background-color: #d99b26;
+    }
+
+    .dot-rose {
+      background-color: #f43f5e;
+    }
+
+    .btn-detail {
+      background-color: #f1f5f9;
+      color: #475569;
+      border: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-detail:hover {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .divider-soft {
+      border-top: 1px solid #f1f5f9;
+      opacity: 1;
+    }
+
+    .text-label {
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .amount-text {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .total-label {
+      font-size: 16px;
+      font-weight: 700;
       color: #0f172a;
     }
 
-    .slip-frame {
-      box-shadow:
-        0 28px 70px -28px rgba(12, 30, 58, 0.28),
-        0 4px 16px -6px rgba(12, 30, 58, 0.08);
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .animate-fade-up {
-      animation: fadeUp 0.35s ease-out forwards;
-    }
-
-    @media print {
-      body {
-        background: #ffffff !important;
-      }
-      #login-view,
-      #slip-toolbar,
-      #ps-detail-modal,
-      #toast {
-        display: none !important;
-      }
-      #slip-view {
-        padding: 0 !important;
-        min-height: auto !important;
-      }
-      #slip-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        max-width: 100% !important;
-        border-radius: 12px !important;
-      }
+    .total-amount {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex items-center justify-center p-4 sm:p-6">
-
-  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
-  <main id="login-view" class="w-full max-w-sm animate-fade-up">
-    <div class="bg-white rounded-3xl slip-frame border border-slate-200/90 overflow-hidden">
-      <div class="bg-navy px-7 pt-9 pb-8 text-center relative border-b-[3px] border-gold">
-        <div class="mx-auto w-[52px] h-[52px] rounded-2xl bg-gold/15 border border-gold/45 flex items-center justify-center mb-4 shadow-inner">
-          <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
-          </svg>
-        </div>
-        <h1 class="font-serif text-[26px] font-bold text-white tracking-wide leading-tight">Slip Gaji</h1>
-        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light mt-1.5 font-medium">
-          WOK Kota Probolinggo
-        </p>
-      </div>
-
-      <div class="p-7">
-        <div id="login-error" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
-          Username atau password tidak sesuai.
-        </div>
-
-        <form id="login-form" class="space-y-4" novalidate>
-          <div>
-            <label for="username" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-              ID Sales / Username
-            </label>
-            <input
-              id="username"
-              type="text"
-              autocomplete="username"
-              placeholder="Masukkan ID Sales / Username"
-              required
-              class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy/15 focus:border-navy transition"
-            />
-          </div>
-
-          <div>
-            <label for="password" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-              Password
-            </label>
-            <div class="relative">
-              <input
-                id="password"
-                type="password"
-                autocomplete="current-password"
-                placeholder="Masukkan password"
-                required
-                class="w-full px-4 pr-11 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy/15 focus:border-navy transition"
-              />
-              <button
-                id="toggle-password"
-                type="button"
-                aria-label="Lihat password"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-navy transition cursor-pointer"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
+<body class="py-4 px-3">
+  <div class="container" style="max-width: 960px;">
+    <div class="row g-4">
+      
+      <!-- KOLOM PENDAPATAN FEE SALES -->
+      <div class="col-12 col-md-6">
+        <div class="card card-custom h-100">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom border-light-subtle">
+              <span class="dot dot-amber"></span>
+              <span class="card-title-custom">PENDAPATAN FEE SALES</span>
             </div>
-          </div>
 
-          <button
-            id="btn-submit"
-            type="submit"
-            class="w-full py-3 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-xl shadow-md shadow-navy/20 transition active:scale-[0.98] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            Masuk
-          </button>
-        </form>
+            <div class="flex-grow-1">
+              <!-- Baris Gelombang 1 -->
+              <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div class="d-flex flex-column align-items-start gap-1">
+                  <span class="text-label">Gelombang 1 (<strong>9</strong> PS)</span>
+                  <button type="button" class="btn btn-detail">Detail</button>
+                </div>
+                <div class="text-end text-nowrap flex-shrink-0 amount-text">
+                  Rp 839.988
+                </div>
+              </div>
 
-        <p id="db-status" class="mt-5 text-center text-[11px] text-slate-400">
-          Menghubungkan ke database...
-        </p>
-      </div>
-    </div>
-  </main>
+              <!-- Baris Gelombang 2 -->
+              <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div class="d-flex flex-column align-items-start gap-1">
+                  <span class="text-label">Gelombang 2 (<strong>17</strong> PS)</span>
+                  <button type="button" class="btn btn-detail">Detail</button>
+                </div>
+                <div class="text-end text-nowrap flex-shrink-0 amount-text">
+                  Rp 1.608.869
+                </div>
+              </div>
 
-  <!-- ==================== 2. HALAMAN FULL SLIP GAJI ==================== -->
-  <section id="slip-view" class="hidden w-full max-w-2xl animate-fade-up">
-    <div id="slip-toolbar" class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
-      <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-        <select
-          id="employee-select"
-          class="hidden w-full sm:w-auto max-w-xs px-3.5 py-2 text-xs sm:text-sm font-medium bg-white border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-navy/15 focus:border-navy cursor-pointer"
-        ></select>
-        <span id="role-label" class="text-xs font-medium text-slate-500">Slip Gaji Pribadi</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          id="btn-sync"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-navy bg-white hover:bg-gold-soft border border-slate-200 hover:border-gold/50 rounded-xl transition cursor-pointer"
-        >
-          Sinkron Data
-        </button>
-
-        <button
-          id="btn-print"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-navy hover:bg-navy-light rounded-xl shadow-sm transition cursor-pointer"
-        >
-          <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M6 9V2h12v7"></path>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
-          Cetak / PDF
-        </button>
-
-        <button
-          id="btn-logout"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 rounded-xl transition cursor-pointer"
-        >
-          Keluar
-        </button>
-      </div>
-    </div>
-
-    <article
-      id="slip-card"
-      class="bg-white rounded-3xl slip-frame border border-slate-200/90 overflow-hidden"
-    >
-      <div class="bg-navy px-6 sm:px-9 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-[4px] border-gold">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light font-semibold">
-            WOK Kota Probolinggo
-          </p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 tracking-tight">
-            Slip Gaji Karyawan
-          </h2>
-          <p id="slip-periode" class="text-xs sm:text-[13px] text-slate-300 mt-1.5">
-            Periode Sales: <span class="text-white font-semibold">-</span>
-          </p>
-        </div>
-        <div class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-semibold tracking-wide">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="slip-status">Terbayar / Lunas</span>
-        </div>
-      </div>
-
-      <div class="p-6 sm:p-9 space-y-6">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80">
-          <div class="col-span-2">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nama Karyawan</p>
-            <p id="slip-nama" class="text-lg sm:text-xl font-bold text-navy mt-0.5 leading-snug">-</p>
-            <p id="slip-jabatan" class="text-xs font-medium text-slate-500 mt-0.5">-</p>
-          </div>
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">ID Sales</p>
-            <p id="slip-id" class="text-sm font-bold font-mono text-navy mt-1">-</p>
-          </div>
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Team Leader</p>
-            <p id="slip-tl" class="text-xs sm:text-sm font-semibold text-slate-700 mt-1 leading-snug">-</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          <!-- PENDAPATAN FEE SALES -->
-          <div class="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 flex flex-col justify-between">
-            <div>
-              <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-navy mb-3.5 pb-2.5 border-b border-slate-100 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
-                Pendapatan Fee Sales
-              </h3>
-
-              <div class="space-y-2 text-[13px] sm:text-sm">
-                <button
-                  id="btn-detail-gel1"
-                  type="button"
-                  style="cursor: pointer;"
-                  onclick="window.openGelombangModal && window.openGelombangModal(1)"
-                  title="Klik untuk melihat detail PS Gelombang 1"
-                  class="w-full flex items-center justify-between gap-2.5 sm:gap-3 text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
-                >
-                  <span class="inline-flex items-center flex-wrap gap-1.5 text-slate-600 group-hover:text-navy transition leading-snug min-w-0">
-                    <span class="whitespace-nowrap">
-                      Gelombang 1 (<span id="slip-ps1" class="font-semibold text-slate-800">0</span> PS)
-                    </span>
-                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 group-hover:bg-navy group-hover:text-white text-[10px] font-semibold text-navy/80 transition whitespace-nowrap">
-                      Detail
-                    </span>
-                  </span>
-                  <span id="slip-fee1" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0 text-right">
-                    Rp 0
-                  </span>
-                </button>
-
-                <button
-                  id="btn-detail-gel2"
-                  type="button"
-                  style="cursor: pointer;"
-                  onclick="window.openGelombangModal && window.openGelombangModal(2)"
-                  title="Klik untuk melihat detail PS Gelombang 2"
-                  class="w-full flex items-center justify-between gap-2.5 sm:gap-3 text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
-                >
-                  <span class="inline-flex items-center flex-wrap gap-1.5 text-slate-600 group-hover:text-navy transition leading-snug min-w-0">
-                    <span class="whitespace-nowrap">
-                      Gelombang 2 (<span id="slip-ps2" class="font-semibold text-slate-800">0</span> PS)
-                    </span>
-                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 group-hover:bg-navy group-hover:text-white text-[10px] font-semibold text-navy/80 transition whitespace-nowrap">
-                      Detail
-                    </span>
-                  </span>
-                  <span id="slip-fee2" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0 text-right">
-                    Rp 0
-                  </span>
-                </button>
-
-                <div class="flex items-center justify-between gap-2.5 sm:gap-3 px-2.5 py-1.5 -mx-2.5">
-                  <span class="text-slate-600 whitespace-nowrap">Extra Insentif</span>
-                  <span id="slip-extra-insentif" class="font-semibold text-emerald-700 tabular-nums whitespace-nowrap shrink-0 text-right">
-                    Rp 0
-                  </span>
+              <!-- Baris Extra Insentif -->
+              <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+                <span class="text-label">Extra Insentif</span>
+                <div class="text-end text-nowrap flex-shrink-0 amount-text text-success">
+                  Rp 600.000
                 </div>
               </div>
             </div>
 
-            <div class="pt-3 mt-3 border-t border-slate-200 flex items-center justify-between gap-2.5 sm:gap-3 text-[13px] sm:text-sm font-bold">
-              <span class="text-navy whitespace-nowrap">Total Kotor (<span id="slip-ps-total">0</span> PS)</span>
-              <span id="slip-total-fee" class="text-navy tabular-nums whitespace-nowrap shrink-0 text-right">
-                Rp 0
-              </span>
-            </div>
-          </div>
+            <hr class="divider-soft my-3" />
 
-          <!-- POTONGAN PAJAK -->
-          <div class="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 flex flex-col justify-between">
-            <div>
-              <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-navy mb-3.5 pb-2.5 border-b border-slate-100 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
-                Potongan Pajak
-              </h3>
-
-              <div class="space-y-2 text-[13px] sm:text-sm">
-                <div class="flex items-center justify-between gap-2.5 sm:gap-3 py-1.5">
-                  <span class="text-slate-600 whitespace-nowrap">PPh 21 Gelombang 1</span>
-                  <span id="slip-pph1" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0 text-right">
-                    Rp 0
-                  </span>
-                </div>
-
-                <div class="flex items-center justify-between gap-2.5 sm:gap-3 py-1.5">
-                  <span class="text-slate-600 whitespace-nowrap">PPh 21 Gelombang 2</span>
-                  <span id="slip-pph2" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0 text-right">
-                    Rp 0
-                  </span>
-                </div>
+            <!-- Total Kotor -->
+            <div class="d-flex justify-content-between align-items-center gap-3">
+              <span class="total-label">Total Kotor (26 PS)</span>
+              <div class="text-end text-nowrap flex-shrink-0 total-amount">
+                Rp 3.048.857
               </div>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="pt-3 mt-3 border-t border-slate-200 flex items-center justify-between gap-2.5 sm:gap-3 text-[13px] sm:text-sm font-bold">
-              <span class="text-slate-800 whitespace-nowrap">Total PPh 21</span>
-              <span id="slip-total-pph" class="text-rose-600 tabular-nums whitespace-nowrap shrink-0 text-right">
-                - Rp 0
-              </span>
+      <!-- KOLOM POTONGAN PAJAK -->
+      <div class="col-12 col-md-6">
+        <div class="card card-custom h-100">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom border-light-subtle">
+              <span class="dot dot-rose"></span>
+              <span class="card-title-custom">POTONGAN PAJAK</span>
             </div>
-          </div>
-        </div>
 
-        <div class="rounded-2xl bg-gradient-to-r from-navy-dark via-navy to-navy-light px-6 py-5 sm:py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-gold/40 shadow-lg">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.18em] text-gold-light font-semibold">
-              Total Diterima (Bersih)
-            </p>
-            <p id="slip-area" class="text-xs text-slate-300 mt-1">Transfer Bank &bull; Area Kota Probolinggo</p>
-          </div>
-          <p id="slip-bersih" class="font-serif text-3xl sm:text-[38px] font-bold text-white tracking-tight tabular-nums leading-none">
-            Rp 0
-          </p>
-        </div>
-
-        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-          <span>Dokumen resmi diterbitkan secara digital</span>
-          <span class="font-semibold text-navy">HRD WOK Probolinggo</span>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- ==================== 3. MODAL DETAIL PS GELOMBANG ==================== -->
-  <div
-    id="ps-detail-modal"
-    class="hidden fixed inset-0 z-50 bg-navy-dark/65 backdrop-blur-[2px] flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="ps-modal-title"
-  >
-    <div class="w-full max-w-xl bg-white rounded-3xl slip-frame border border-slate-200/90 overflow-hidden animate-fade-up">
-      <div class="bg-navy px-6 py-4 flex items-center justify-between gap-3 border-b-[3px] border-gold">
-        <div>
-          <p id="ps-modal-subtitle" class="text-[11px] uppercase tracking-[0.18em] text-gold-light font-semibold">
-            Rincian Order PS
-          </p>
-          <h3 id="ps-modal-title" class="font-serif text-xl font-bold text-white mt-0.5">
-            Detail Gelombang
-          </h3>
-        </div>
-        <button
-          id="btn-close-modal"
-          type="button"
-          aria-label="Tutup detail"
-          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg leading-none transition cursor-pointer"
-        >
-          &times;
-        </button>
-      </div>
-
-      <div class="p-5 sm:p-6 max-h-[65vh] overflow-y-auto">
-        <div id="ps-modal-content"></div>
-      </div>
-
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <span id="ps-modal-summary">Total: 0 Order</span>
-        <button
-          id="btn-close-modal-footer"
-          type="button"
-          class="px-4 py-1.5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold transition cursor-pointer"
-        >
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div
-    id="toast"
-    class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-navy text-white text-xs font-medium shadow-lg border border-gold/40"
-  ></div>
-
-  <script>
-    // Ganti dengan URL Web App Google Apps Script (/exec) database Anda
-    const GAS_WEB_APP_URL =
-      'https://script.google.com/macros/s/AKfycbw8ikKQisXOYHNRm2Ra-EJ5tZTU1ul8XUlmTMRKf-7_m9dpHPwfUxOdXFtgILEO6NWl/exec';
-
-    let employeesData = [];
-    let activeEmployee = null;
-
-    const SESSION_KEY = 'wok_simple_payslip_session';
-    const formatRupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    function setDbStatus(msg, isError = false) {
-      const el = document.getElementById('db-status');
-      if (!el) return;
-      el.textContent = msg;
-      el.className = isError
-        ? 'mt-5 text-center text-[11px] text-rose-600 font-medium'
-        : 'mt-5 text-center text-[11px] text-emerald-600 font-medium';
-    }
-
-    function normalizeDetailItems(rawList) {
-      if (!Array.isArray(rawList)) return [];
-      return rawList
-        .map((d) => ({
-          idOrder: String(d.idOrder ?? d.id_order ?? d.orderId ?? d.order_id ?? '-').trim(),
-          paketOrder: String(d.paketOrder ?? d.paket_order ?? d.paket ?? '-').trim(),
-          feeSales: Number(d.feeSales ?? d.fee_sales ?? d.fee ?? 0) || 0,
-        }))
-        .filter((d) => d.idOrder !== '-' || d.paketOrder !== '-' || d.feeSales > 0);
-    }
-
-    function normalizeRecord(item) {
-      const gel1 = item.gel1 || {
-        ps: Number(item.gel1Ps ?? item.gel1_ps ?? 0),
-        fee: Number(item.gel1Fee ?? item.gel1_fee ?? 0),
-        pph: Number(item.gel1Pph ?? item.gel1_pph ?? 0),
-      };
-      const gel2 = item.gel2 || {
-        ps: Number(item.gel2Ps ?? item.gel2_ps ?? 0),
-        fee: Number(item.gel2Fee ?? item.gel2_fee ?? 0),
-        pph: Number(item.gel2Pph ?? item.gel2_pph ?? 0),
-      };
-
-      const detailGel1 = normalizeDetailItems(
-        item.detailGel1 ?? item.detail_gel1 ?? item.detailG1 ?? item.gel1Details
-      );
-      const detailGel2 = normalizeDetailItems(
-        item.detailGel2 ?? item.detail_gel2 ?? item.detailG2 ?? item.gel2Details
-      );
-
-      const extraInsentif = Number(
-        item.extraInsentif ?? item.extra_insentif ?? item.insentif ?? 0
-      ) || 0;
-
-      return {
-        id: String(item.id || item.id_sales || '').trim(),
-        nama: String(item.nama || item.nama_lengkap || '').trim(),
-        jabatan: String(item.jabatan || 'Sales Team / SF').trim(),
-        tl: String(item.tl || item.team_leader || '-').trim(),
-        area: String(item.area || 'KOTA PROBOLINGGO').trim(),
-        periode: String(item.periode || item.periode_label || 'November 2026').trim(),
-        status: String(item.status || item.status_pembayaran || 'Terbayar / Lunas').trim(),
-        ps: Number(item.ps ?? item.total_ps ?? (gel1.ps + gel2.ps)),
-        extraInsentif,
-        totalFee: Number(item.totalFee ?? item.total_fee_kotor ?? (gel1.fee + gel2.fee + extraInsentif)),
-        pph21: Number(item.pph21 ?? item.total_pph21 ?? (gel1.pph + gel2.pph)),
-        feeBersih: Number(item.feeBersih ?? item.fee_bersih ?? 0),
-        gel1,
-        gel2,
-        detailGel1,
-        detailGel2,
-        password: item.password ? String(item.password) : undefined,
-      };
-    }
-
-    async function fetchEmployeesFromGAS(showNotification = false) {
-      if (!GAS_WEB_APP_URL) {
-        setDbStatus('URL database belum diatur.', true);
-        return false;
-      }
-      try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=employees`, {
-          method: 'GET',
-          cache: 'no-store',
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
-        const rows = Array.isArray(payload) ? payload : payload.data || payload.employees || [];
-        const normalized = rows.map(normalizeRecord).filter((r) => r.id && r.nama);
-
-        if (!normalized.length) {
-          setDbStatus('Database kosong atau format JSON tidak sesuai.', true);
-          return false;
-        }
-
-        employeesData = normalized;
-        setDbStatus(`Terhubung (${employeesData.length} data karyawan)`);
-
-        const currentSelected = document.getElementById('employee-select').value;
-        populateDropdown();
-
-        const sessionRaw = sessionStorage.getItem(SESSION_KEY);
-        if (sessionRaw) {
-          const session = JSON.parse(sessionRaw);
-          if (session.role === 'admin') {
-            renderSlip(currentSelected || employeesData[0].id);
-          } else if (session.employeeId) {
-            renderSlip(session.employeeId);
-          }
-        }
-
-        if (showNotification) showToast('Data berhasil disinkronkan dari database');
-        return true;
-      } catch (err) {
-        setDbStatus('Gagal terhubung ke database.', true);
-        if (showNotification) showToast('Gagal mengambil data dari database');
-        return false;
-      }
-    }
-
-    function populateDropdown() {
-      const select = document.getElementById('employee-select');
-      select.innerHTML = '';
-      employeesData.forEach((emp) => {
-        const opt = document.createElement('option');
-        opt.value = emp.id;
-        opt.textContent = `${emp.nama} (${emp.id})`;
-        select.appendChild(opt);
-      });
-    }
-
-    function renderSlip(employeeId) {
-      if (!employeesData.length) return;
-      const emp = employeesData.find((e) => e.id === employeeId) || employeesData[0];
-      if (!emp) return;
-
-      activeEmployee = emp;
-
-      document.getElementById('slip-periode').innerHTML =
-        `Periode Sales: <span class="text-white font-semibold">${emp.periode || '-'}</span>`;
-      document.getElementById('slip-status').textContent = emp.status || 'Terbayar / Lunas';
-      document.getElementById('slip-area').innerHTML =
-        `Transfer Bank &bull; Area ${emp.area || 'Kota Probolinggo'}`;
-
-      document.getElementById('slip-nama').textContent = emp.nama;
-      document.getElementById('slip-jabatan').textContent = emp.jabatan;
-      document.getElementById('slip-id').textContent = emp.id;
-      document.getElementById('slip-tl').textContent = emp.tl || '-';
-
-      document.getElementById('slip-ps1').textContent = emp.gel1.ps;
-      document.getElementById('slip-fee1').textContent = formatRupiah(emp.gel1.fee);
-      document.getElementById('slip-ps2').textContent = emp.gel2.ps;
-      document.getElementById('slip-fee2').textContent = formatRupiah(emp.gel2.fee);
-      document.getElementById('slip-extra-insentif').textContent = formatRupiah(emp.extraInsentif);
-      document.getElementById('slip-ps-total').textContent = emp.ps;
-      document.getElementById('slip-total-fee').textContent = formatRupiah(emp.totalFee);
-
-      document.getElementById('slip-pph1').textContent = formatRupiah(emp.gel1.pph);
-      document.getElementById('slip-pph2').textContent = formatRupiah(emp.gel2.pph);
-      document.getElementById('slip-total-pph').textContent = '- ' + formatRupiah(emp.pph21);
-
-      document.getElementById('slip-bersih').textContent = formatRupiah(emp.feeBersih);
-      document.getElementById('employee-select').value = emp.id;
-    }
-
-    function openGelombangModal(gelNumber) {
-      if (!activeEmployee) return;
-
-      const isGel1 = gelNumber === 1;
-      const items = isGel1 ? activeEmployee.detailGel1 : activeEmployee.detailGel2;
-      const psCount = isGel1 ? activeEmployee.gel1.ps : activeEmployee.gel2.ps;
-      const totalFeeSlip = isGel1 ? activeEmployee.gel1.fee : activeEmployee.gel2.fee;
-
-      document.getElementById('ps-modal-subtitle').textContent =
-        `${activeEmployee.nama} (${activeEmployee.id}) • ${activeEmployee.periode}`;
-      document.getElementById('ps-modal-title').textContent =
-        `Detail PS Gelombang ${gelNumber} (${psCount} PS)`;
-
-      const contentEl = document.getElementById('ps-modal-content');
-      const summaryEl = document.getElementById('ps-modal-summary');
-
-      if (!items || !items.length) {
-        contentEl.innerHTML = `
-          <div class="py-8 px-4 text-center rounded-2xl bg-slate-50 border border-slate-200/80">
-            <p class="text-sm font-semibold text-slate-700">Belum ada rincian order PS pada Gelombang ${gelNumber}</p>
-            <p class="text-xs text-slate-500 mt-1">
-              Total tercatat di slip: <span class="font-semibold text-navy">${psCount} PS</span> (${formatRupiah(totalFeeSlip)})
-            </p>
-          </div>
-        `;
-        summaryEl.textContent = `Total Detail: 0 Order • Slip: ${formatRupiah(totalFeeSlip)}`;
-      } else {
-        const sumDetailFee = items.reduce((acc, row) => acc + (Number(row.feeSales) || 0), 0);
-
-        const rowsHtml = items
-          .map(
-            (row, idx) => `
-            <tr class="border-b border-slate-100 last:border-b-0 hover:bg-gold-soft/50 transition">
-              <td class="py-2.5 pr-3 text-xs text-slate-400 font-medium">${idx + 1}</td>
-              <td class="py-2.5 pr-3 text-xs sm:text-sm font-mono font-semibold text-navy whitespace-nowrap">${row.idOrder}</td>
-              <td class="py-2.5 pr-3 text-xs sm:text-sm text-slate-700">${row.paketOrder}</td>
-              <td class="py-2.5 pl-2 text-xs sm:text-sm font-semibold text-slate-900 text-right tabular-nums whitespace-nowrap">${formatRupiah(row.feeSales)}</td>
-            </tr>
-          `
-          )
-          .join('');
-
-        contentEl.innerHTML = `
-          <div class="overflow-x-auto rounded-2xl border border-slate-200/90">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-2.5 pl-3.5 pr-2 w-10">#</th>
-                  <th class="py-2.5 pr-3">ID Order</th>
-                  <th class="py-2.5 pr-3">Paket Order</th>
-                  <th class="py-2.5 pr-3.5 text-right">Fee Sales</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 [&>tr>td:first-child]:pl-3.5 [&>tr>td:last-child]:pr-3.5">
-                ${rowsHtml}
-              </tbody>
-              <tfoot>
-                <tr class="bg-slate-50/90 border-t border-slate-200 font-bold text-xs sm:text-sm text-navy">
-                  <td colspan="3" class="py-3 pl-3.5 pr-3">Total Fee Detail (${items.length} Order)</td>
-                  <td class="py-3 pr-3.5 text-right tabular-nums">${formatRupiah(sumDetailFee)}</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        `;
-        summaryEl.textContent = `Menampilkan ${items.length} Order • Total: ${formatRupiah(sumDetailFee)}`;
-      }
-
-      document.getElementById('ps-detail-modal').classList.remove('hidden');
-    }
-
-    function closeGelombangModal() {
-      document.getElementById('ps-detail-modal').classList.add('hidden');
-    }
-
-    window.openGelombangModal = openGelombangModal;
-    window.closeGelombangModal = closeGelombangModal;
-
-    function applySession(session) {
-      const loginView = document.getElementById('login-view');
-      const slipView = document.getElementById('slip-view');
-      const select = document.getElementById('employee-select');
-      const roleLabel = document.getElementById('role-label');
-
-      if (!session) {
-        closeGelombangModal();
-        slipView.classList.add('hidden');
-        loginView.classList.remove('hidden');
-        return;
-      }
-
-      loginView.classList.add('hidden');
-      slipView.classList.remove('hidden');
-
-      if (session.role === 'admin') {
-        select.classList.remove('hidden');
-        roleLabel.classList.add('hidden');
-        if (employeesData.length) renderSlip(employeesData[0].id);
-      } else {
-        select.classList.add('hidden');
-        roleLabel.classList.remove('hidden');
-        roleLabel.textContent = `ID: ${session.employeeId}`;
-        if (employeesData.length) renderSlip(session.employeeId);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      await fetchEmployeesFromGAS(false);
-
-      document.getElementById('toggle-password').addEventListener('click', () => {
-        const pwd = document.getElementById('password');
-        pwd.type = pwd.type === 'password' ? 'text' : 'password';
-      });
-
-      document.getElementById('login-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const u = document.getElementById('username').value.trim();
-        const p = document.getElementById('password').value;
-        const err = document.getElementById('login-error');
-        const btn = document.getElementById('btn-submit');
-
-        btn.disabled = true;
-        btn.textContent = 'Memeriksa...';
-
-        const ok = await fetchEmployeesFromGAS(false);
-        btn.disabled = false;
-        btn.textContent = 'Masuk';
-
-        if (!ok && !employeesData.length) {
-          err.textContent = 'Gagal memuat data dari database. Periksa URL / koneksi Anda.';
-          err.classList.remove('hidden');
-          return;
-        }
-
-        if (u.toLowerCase() === 'admin' && p === 'admin123') {
-          const session = { role: 'admin', username: 'admin' };
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-          err.classList.add('hidden');
-          applySession(session);
-          showToast('Berhasil masuk sebagai Admin');
-          return;
-        }
-
-        const emp = employeesData.find((item) => item.id.toLowerCase() === u.toLowerCase());
-        const expectedPass = emp?.password || '123456';
-        if (emp && p === expectedPass) {
-          const session = { role: 'employee', employeeId: emp.id };
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-          err.classList.add('hidden');
-          applySession(session);
-          showToast(`Selamat datang, ${emp.nama}`);
-          return;
-        }
-
-        err.textContent = 'Username atau password tidak sesuai.';
-        err.classList.remove('hidden');
-      });
-
-      document.getElementById('employee-select').addEventListener('change', (e) => {
-        renderSlip(e.target.value);
-      });
-
-      document.getElementById('btn-detail-gel1').addEventListener('click', () => openGelombangModal(1));
-      document.getElementById('btn-detail-gel2').addEventListener('click', () => openGelombangModal(2));
-
-      document.getElementById('btn-close-modal').addEventListener('click', closeGelombangModal);
-      document.getElementById('btn-close-modal-footer').addEventListener('click', closeGelombangModal);
-
-      document.getElementById('ps-detail-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'ps-detail-modal') closeGelombangModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeGelombangModal();
-      });
-
-      document.getElementById('btn-sync').addEventListener('click', () => {
-        fetchEmployeesFromGAS(true);
-      });
-
-      document.getElementById('btn-print').addEventListener('click', () => window.print());
-
-      document.getElementById('btn-logout').addEventListener('click', () => {
-        sessionStorage.removeItem(SESSION_KEY);
-        document.getElementById('login-form').reset();
-        applySession(null);
-        showToast('Anda telah keluar');
-      });
-
-      try {
-        const saved = sessionStorage.getItem(SESSION_KEY);
-        applySession(saved ? JSON.parse(saved) : null);
-      } catch {
-        applySession(null);
-      }
-    });
-  </script>
-</body>
-</html>
+            <div class="flex-grow-1">
+              <!-- Baris PPh 21 Gelombang 1 -->
