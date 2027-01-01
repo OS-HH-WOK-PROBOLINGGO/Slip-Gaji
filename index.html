@@ -275,28 +275,43 @@
               </button>
 
               <button
+                id="btn-detail-gel1"
+                type="button"
+                style="cursor: pointer;"
+                onclick="window.openGelombangModal && window.openGelombangModal(1)"
+                title="Klik untuk melihat detail PS Gelombang 1"
+                class="w-full flex items-center justify-between gap-3 text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
+              >
+                <span class="text-slate-600 group-hover:text-navy transition leading-snug">
+                  Gelombang 1 (<span id="slip-ps1" class="font-semibold text-slate-800">0</span> PS)
+                  <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1 whitespace-nowrap">Detail</span>
+                </span>
+                <span id="slip-fee1" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0">Rp 0</span>
+              </button>
+
+              <button
                 id="btn-detail-gel2"
                 type="button"
                 style="cursor: pointer;"
                 onclick="window.openGelombangModal && window.openGelombangModal(2)"
                 title="Klik untuk melihat detail PS Gelombang 2"
-                class="w-full flex justify-between items-center text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
+                class="w-full flex items-center justify-between gap-3 text-left px-2.5 py-2 -mx-2.5 rounded-xl hover:bg-gold-soft border border-transparent hover:border-gold/30 transition group"
               >
-                <span class="text-slate-600 group-hover:text-navy transition">
+                <span class="text-slate-600 group-hover:text-navy transition leading-snug">
                   Gelombang 2 (<span id="slip-ps2" class="font-semibold text-slate-800">0</span> PS)
-                  <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1">Detail</span>
+                  <span class="text-[11px] font-semibold text-navy/70 group-hover:text-navy underline ml-1 whitespace-nowrap">Detail</span>
                 </span>
-                <span id="slip-fee2" class="font-semibold text-slate-800 tabular-nums">Rp 0</span>
+                <span id="slip-fee2" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0">Rp 0</span>
               </button>
 
-              <div class="flex justify-between items-center px-2.5 py-1.5 -mx-2.5 text-sm">
+              <div class="flex items-center justify-between gap-3 px-2.5 py-1.5 -mx-2.5 text-sm">
                 <span class="text-slate-600">Extra Insentif</span>
-                <span id="slip-extra-insentif" class="font-semibold text-emerald-700 tabular-nums">Rp 0</span>
+                <span id="slip-extra-insentif" class="font-semibold text-emerald-700 tabular-nums whitespace-nowrap shrink-0">Rp 0</span>
               </div>
 
-              <div class="pt-3 mt-2 border-t border-slate-200 flex justify-between items-center font-bold">
+              <div class="pt-3 mt-2 border-t border-slate-200 flex items-center justify-between gap-3 font-bold">
                 <span class="text-navy">Total Kotor (<span id="slip-ps-total">0</span> PS)</span>
-                <span id="slip-total-fee" class="text-navy tabular-nums">Rp 0</span>
+                <span id="slip-total-fee" class="text-navy tabular-nums whitespace-nowrap shrink-0">Rp 0</span>
               </div>
             </div>
           </div>
