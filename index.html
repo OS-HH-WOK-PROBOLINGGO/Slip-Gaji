@@ -106,13 +106,6 @@
       cursor: pointer;
     }
 
-    .nominal-col {
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      flex-shrink: 0;
-      text-align: right;
-    }
-
     .gel-row-btn:hover,
     .gel-row-btn:focus-visible {
       background-color: var(--gold-soft);
@@ -265,7 +258,7 @@
   </main>
 
   <!-- ==================== 2. HALAMAN FULL SLIP GAJI ==================== -->
-  <section id="slip-view" class="d-none w-100" style="max-width: 780px;">
+  <section id="slip-view" class="d-none w-100" style="max-width: 840px;">
     <div id="slip-toolbar" class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <div class="d-flex align-items-center gap-2 flex-grow-1">
         <select
@@ -352,9 +345,9 @@
 
         <!-- Pendapatan & Potongan -->
         <div class="row g-3 g-sm-4 mb-4">
-         <!-- Pendapatan Fee Sales -->
+          <!-- Pendapatan Fee Sales -->
           <div class="col-12 col-md-6">
-            <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between overflow-hidden">
+            <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
               <div class="min-w-0">
                 <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
                   <span class="dot-gold"></span>
@@ -367,15 +360,15 @@
                     type="button"
                     onclick="window.openGelombangModal && window.openGelombangModal(1)"
                     title="Klik untuk melihat detail PS Gelombang 1"
-                    class="gel-row-btn d-flex align-items-center justify-content-between gap-1 text-start"
+                    class="gel-row-btn d-flex align-items-center justify-content-between flex-wrap gap-2 text-start"
                   >
-                    <span class="d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0">
+                    <span class="d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap">
                       <span>
                         Gelombang 1 (<span id="slip-ps1" class="fw-semibold text-dark">0</span> PS)
                       </span>
                       <span class="gel-badge">Detail</span>
                     </span>
-                    <span id="slip-fee1" class="fw-semibold text-dark nominal-col">Rp 0</span>
+                    <span id="slip-fee1" class="fw-semibold text-dark nominal-col ms-auto">Rp 0</span>
                   </button>
 
                   <button
@@ -383,15 +376,15 @@
                     type="button"
                     onclick="window.openGelombangModal && window.openGelombangModal(2)"
                     title="Klik untuk melihat detail PS Gelombang 2"
-                    class="gel-row-btn d-flex align-items-center justify-content-between gap-1 text-start"
+                    class="gel-row-btn d-flex align-items-center justify-content-between flex-wrap gap-2 text-start"
                   >
-                    <span class="d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0">
+                    <span class="d-inline-flex align-items-center gap-1.5 text-secondary text-nowrap">
                       <span>
                         Gelombang 2 (<span id="slip-ps2" class="fw-semibold text-dark">0</span> PS)
                       </span>
                       <span class="gel-badge">Detail</span>
                     </span>
-                    <span id="slip-fee2" class="fw-semibold text-dark nominal-col">Rp 0</span>
+                    <span id="slip-fee2" class="fw-semibold text-dark nominal-col ms-auto">Rp 0</span>
                   </button>
 
                   <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
@@ -411,7 +404,7 @@
           <!-- Potongan Pajak -->
           <div class="col-12 col-md-6">
             <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
-              <div>
+              <div class="min-w-0">
                 <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
                   <span class="dot-rose"></span>
                   Potongan Pajak
