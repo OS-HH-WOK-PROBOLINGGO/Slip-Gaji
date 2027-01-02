@@ -369,117 +369,117 @@
         </div>
 
         <!-- Pendapatan & Potongan -->
-<div class="row g-3 g-sm-4 mb-4">
-  <!-- Pendapatan Fee Sales -->
-  <div class="col-12 col-md-6">
-    <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
-      <div class="min-w-0">
-        <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
-          <span class="dot-gold"></span>
-          Pendapatan Fee Sales
-        </h3>
+        <div class="row g-3 g-sm-4 mb-4">
+          <!-- Pendapatan Fee Sales -->
+          <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
+              <div class="min-w-0">
+                <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
+                  <span class="dot-gold"></span>
+                  Pendapatan Fee Sales
+                </h3>
 
-        <div class="d-flex flex-column gap-1 slip-row-text" style="font-size: 0.8125rem;">
-          <!-- GELOMBANG 1 -->
-          <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1.5 rounded-3 hover-row">
-            <button
-              id="btn-detail-gel1"
-              type="button"
-              onclick="window.openDetailGelombang && window.openDetailGelombang(1, 'ps')"
-              title="Lihat rincian PS Gelombang 1"
-              class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0"
-              style="font-size: inherit;"
-            >
-              <span>
-                Gelombang 1 (<span id="slip-ps1" class="fw-semibold text-dark">0</span> PS)
-              </span>
-              <span class="gel-badge">Detail PS</span>
-            </button>
+                <div class="d-flex flex-column gap-1 slip-row-text" style="font-size: 0.8125rem;">
+                  <!-- GELOMBANG 1 -->
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1.5 rounded-3 hover-row">
+                    <button
+                      id="btn-detail-gel1"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(1, 'ps')"
+                      title="Lihat rincian PS Gelombang 1"
+                      class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0"
+                      style="font-size: inherit;"
+                    >
+                      <span>
+                        Gelombang 1 (<span id="slip-ps1" class="fw-semibold text-dark">0</span> PS)
+                      </span>
+                      <span class="gel-badge">Detail PS</span>
+                    </button>
 
-            <button
-              id="btn-detail-rupiah1"
-              type="button"
-              onclick="window.openDetailGelombang && window.openDetailGelombang(1, 'rupiah')"
-              title="Lihat rincian nilai rupiah Gelombang 1"
-              class="btn btn-link p-0 text-decoration-none fw-semibold text-dark nominal-col ms-auto"
-              style="font-size: inherit;"
-            >
-              <span id="slip-fee1">Rp 0</span>
-            </button>
+                    <button
+                      id="btn-detail-rupiah1"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(1, 'rupiah')"
+                      title="Lihat rincian nilai rupiah Gelombang 1"
+                      class="btn btn-link p-0 text-decoration-none fw-semibold text-dark nominal-col ms-auto"
+                      style="font-size: inherit;"
+                    >
+                      <span id="slip-fee1">Rp 0</span>
+                    </button>
+                  </div>
+
+                  <!-- GELOMBANG 2 -->
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1.5 rounded-3 hover-row">
+                    <button
+                      id="btn-detail-gel2"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(2, 'ps')"
+                      title="Lihat rincian PS Gelombang 2"
+                      class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0"
+                      style="font-size: inherit;"
+                    >
+                      <span>
+                        Gelombang 2 (<span id="slip-ps2" class="fw-semibold text-dark">0</span> PS)
+                      </span>
+                      <span class="gel-badge">Detail PS</span>
+                    </button>
+
+                    <button
+                      id="btn-detail-rupiah2"
+                      type="button"
+                      onclick="window.openDetailGelombang && window.openDetailGelombang(2, 'rupiah')"
+                      title="Lihat rincian nilai rupiah Gelombang 2"
+                      class="btn btn-link p-0 text-decoration-none fw-semibold text-dark nominal-col ms-auto"
+                      style="font-size: inherit;"
+                    >
+                      <span id="slip-fee2">Rp 0</span>
+                    </button>
+                  </div>
+
+                  <!-- EXTRA INSENTIF -->
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
+                    <span class="text-secondary text-nowrap">Extra Insentif</span>
+                    <span id="slip-extra-insentif" class="fw-semibold text-success nominal-col">Rp 0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between gap-2 px-2 fw-bold" style="font-size: 0.875rem;">
+                <span class="text-navy text-nowrap">Total Kotor (<span id="slip-ps-total">0</span> PS)</span>
+                <span id="slip-total-fee" class="text-navy nominal-col">Rp 0</span>
+              </div>
+            </div>
           </div>
 
-          <!-- GELOMBANG 2 -->
-          <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1.5 rounded-3 hover-row">
-            <button
-              id="btn-detail-gel2"
-              type="button"
-              onclick="window.openDetailGelombang && window.openDetailGelombang(2, 'ps')"
-              title="Lihat rincian PS Gelombang 2"
-              class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1 text-secondary text-nowrap min-w-0"
-              style="font-size: inherit;"
-            >
-              <span>
-                Gelombang 2 (<span id="slip-ps2" class="fw-semibold text-dark">0</span> PS)
-              </span>
-              <span class="gel-badge">Detail PS</span>
-            </button>
+          <!-- Potongan Pajak -->
+          <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
+              <div class="min-w-0">
+                <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
+                  <span class="dot-rose"></span>
+                  Potongan Pajak
+                </h3>
 
-            <button
-              id="btn-detail-rupiah2"
-              type="button"
-              onclick="window.openDetailGelombang && window.openDetailGelombang(2, 'rupiah')"
-              title="Lihat rincian nilai rupiah Gelombang 2"
-              class="btn btn-link p-0 text-decoration-none fw-semibold text-dark nominal-col ms-auto"
-              style="font-size: inherit;"
-            >
-              <span id="slip-fee2">Rp 0</span>
-            </button>
-          </div>
+                <div class="d-flex flex-column gap-1 slip-row-text" style="font-size: 0.8125rem;">
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
+                    <span class="text-secondary text-nowrap">PPh 21 Gelombang 1</span>
+                    <span id="slip-pph1" class="fw-semibold text-dark nominal-col">Rp 0</span>
+                  </div>
 
-          <!-- EXTRA INSENTIF -->
-          <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
-            <span class="text-secondary text-nowrap">Extra Insentif</span>
-            <span id="slip-extra-insentif" class="fw-semibold text-success nominal-col">Rp 0</span>
+                  <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
+                    <span class="text-secondary text-nowrap">PPh 21 Gelombang 2</span>
+                    <span id="slip-pph2" class="fw-semibold text-dark nominal-col">Rp 0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between gap-2 px-2 fw-bold" style="font-size: 0.875rem;">
+                <span class="text-dark text-nowrap">Total PPh 21</span>
+                <span id="slip-total-pph" class="text-danger nominal-col">- Rp 0</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between gap-2 px-2 fw-bold" style="font-size: 0.875rem;">
-        <span class="text-navy text-nowrap">Total Kotor (<span id="slip-ps-total">0</span> PS)</span>
-        <span id="slip-total-fee" class="text-navy nominal-col">Rp 0</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Potongan Pajak -->
-  <div class="col-12 col-md-6">
-    <div class="h-100 rounded-4 border bg-white p-3 p-sm-4 d-flex flex-column justify-content-between">
-      <div class="min-w-0">
-        <h3 class="text-uppercase fw-bold text-navy pb-2 mb-3 border-bottom d-flex align-items-center gap-2" style="font-size: 0.75rem; letter-spacing: 0.06em;">
-          <span class="dot-rose"></span>
-          Potongan Pajak
-        </h3>
-
-        <div class="d-flex flex-column gap-1 slip-row-text" style="font-size: 0.8125rem;">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
-            <span class="text-secondary text-nowrap">PPh 21 Gelombang 1</span>
-            <span id="slip-pph1" class="fw-semibold text-dark nominal-col">Rp 0</span>
-          </div>
-
-          <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2">
-            <span class="text-secondary text-nowrap">PPh 21 Gelombang 2</span>
-            <span id="slip-pph2" class="fw-semibold text-dark nominal-col">Rp 0</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between gap-2 px-2 fw-bold" style="font-size: 0.875rem;">
-        <span class="text-dark text-nowrap">Total PPh 21</span>
-        <span id="slip-total-pph" class="text-danger nominal-col">- Rp 0</span>
-      </div>
-    </div>
-  </div>
-</div>
 
         <!-- Total Bersih -->
         <div class="net-banner px-4 py-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
@@ -616,15 +616,42 @@
     }
 
     function normalizeRecord(item) {
-      const gel1 = item.gel1 || {
-        ps: Number(item.gel1Ps ?? item.gel1_ps ?? 0),
-        fee: Number(item.gel1Fee ?? item.gel1_fee ?? 0),
-        pph: Number(item.gel1Pph ?? item.gel1_pph ?? 0),
+      const rawGel1 = item.gel1 || {};
+      const gel1 = {
+        ps: Number(rawGel1.ps ?? item.gel1Ps ?? item.gel1_ps ?? 0) || 0,
+        fee: Number(rawGel1.fee ?? item.gel1Fee ?? item.gel1_fee ?? 0) || 0,
+        pph: Number(rawGel1.pph ?? item.gel1Pph ?? item.gel1_pph ?? 0) || 0,
+        billing: Number(
+          rawGel1.billing ??
+            item.gel1Billing ??
+            item.gel1_billing ??
+            item.potonganBillingGel1 ??
+            item.potongan_billing_gel1 ??
+            item.billingGel1 ??
+            item.billing_gel1 ??
+            item['Potongan Billing Gelombang 1'] ??
+            item['Billing Gelombang 1'] ??
+            0
+        ) || 0,
       };
-      const gel2 = item.gel2 || {
-        ps: Number(item.gel2Ps ?? item.gel2_ps ?? 0),
-        fee: Number(item.gel2Fee ?? item.gel2_fee ?? 0),
-        pph: Number(item.gel2Pph ?? item.gel2_pph ?? 0),
+
+      const rawGel2 = item.gel2 || {};
+      const gel2 = {
+        ps: Number(rawGel2.ps ?? item.gel2Ps ?? item.gel2_ps ?? 0) || 0,
+        fee: Number(rawGel2.fee ?? item.gel2Fee ?? item.gel2_fee ?? 0) || 0,
+        pph: Number(rawGel2.pph ?? item.gel2Pph ?? item.gel2_pph ?? 0) || 0,
+        billing: Number(
+          rawGel2.billing ??
+            item.gel2Billing ??
+            item.gel2_billing ??
+            item.potonganBillingGel2 ??
+            item.potongan_billing_gel2 ??
+            item.billingGel2 ??
+            item.billing_gel2 ??
+            item['Potongan Billing Gelombang 2'] ??
+            item['Billing Gelombang 2'] ??
+            0
+        ) || 0,
       };
 
       const detailGel1 = normalizeDetailItems(
@@ -755,8 +782,8 @@
       const items = isGel1 ? activeEmployee.detailGel1 : activeEmployee.detailGel2;
       const psCount = Number(isGel1 ? activeEmployee.gel1.ps : activeEmployee.gel2.ps) || 0;
       const feeSlip = Number(isGel1 ? activeEmployee.gel1.fee : activeEmployee.gel2.fee) || 0;
-      const pphSlip = Number(isGel1 ? activeEmployee.gel1.pph : activeEmployee.gel2.pph) || 0;
-      const feeBersihGel = feeSlip - pphSlip;
+      const billingSlip = Number(isGel1 ? activeEmployee.gel1.billing : activeEmployee.gel2.billing) || 0;
+      const feeBersihGel = feeSlip - billingSlip;
 
       document.getElementById('ps-modal-subtitle').textContent =
         `${activeEmployee.nama} (${activeEmployee.id}) • ${activeEmployee.periode}`;
@@ -784,11 +811,11 @@
               <span class="fw-semibold text-dark nominal-col">${formatRupiah(feeSlip)}</span>
             </div>
             <div class="d-flex justify-content-between py-2 border-bottom small">
-              <span class="text-secondary">Potongan PPh 21 Gelombang ${gelNumber}</span>
-              <span class="fw-semibold text-danger nominal-col">- ${formatRupiah(pphSlip)}</span>
+              <span class="text-secondary">Potongan Billing Gelombang ${gelNumber}</span>
+              <span class="fw-semibold text-danger nominal-col">- ${formatRupiah(billingSlip)}</span>
             </div>
             <div class="d-flex justify-content-between pt-3 fw-bold small">
-              <span class="text-navy">Fee Bersih Gelombang ${gelNumber} (Fee - PPh 21)</span>
+              <span class="text-navy">Fee Bersih Gelombang ${gelNumber} (Fee - Billing)</span>
               <span class="text-navy nominal-col">${formatRupiah(feeBersihGel)}</span>
             </div>
             ${
